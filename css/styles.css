@@ -1,0 +1,431 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #498fff 0%, #5ba3ff 50%, #74e0a8 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.logo-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.logo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.logo-wrapper::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+}
+
+h1 {
+    color: white;
+    font-size: 3.5em;
+    font-weight: 700;
+    text-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+    margin-bottom: 10px;
+}
+
+nav {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 50px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 12px 25px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: white;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover::before {
+    width: 80%;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* HOME - Welcome Box */
+.welcome-box {
+    background: rgba(255,255,255,0.95);
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    margin-bottom: 40px;
+}
+
+.welcome-box h3 {
+    color: #2c3e50;
+    font-size: 1.2em;
+    line-height: 2;
+    font-weight: 400;
+}
+
+/* HOME - Diferenciais */
+.diferenciais-box {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.diferenciais-box h4 {
+    color: #498fff;
+    font-size: 2em;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.diferenciais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.diferencial-item {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border-left: 4px solid #498fff;
+    transition: all 0.3s ease;
+}
+
+.diferencial-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.diferencial-item::before {
+    content: '✓';
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background: #498fff;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 30px;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.diferencial-item span {
+    color: #2c3e50;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+/* CARDÁPIO - Tabela */
+.tabela-container {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    margin-bottom: 40px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: linear-gradient(135deg, #498fff, #5ba3ff);
+    color: white;
+    padding: 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+th:first-child {
+    border-radius: 10px 0 0 0;
+}
+
+th:last-child {
+    border-radius: 0 10px 0 0;
+}
+
+td {
+    padding: 20px 18px;
+    color: #2c3e50;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: rgba(73, 143, 255, 0.05);
+}
+
+/* CARDÁPIO - Sugestões */
+.sugestoes-container {
+    background: rgba(255,255,255,0.95);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    margin-bottom: 40px;
+}
+
+.sugestoes-container h4 {
+    color: #498fff;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.sugestoes-container ol {
+    color: #2c3e50;
+    font-size: 1.1em;
+    margin-left: 25px;
+}
+
+.sugestoes-container li {
+    padding: 8px 0;
+    font-weight: 500;
+}
+
+/* CARDÁPIO - Produtos */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.produto-card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.produto-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.produto-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.produto-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.produto-info h2 {
+    color: #498fff;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+/* CONTATO - Banner Horário */
+.horario-banner {
+    background: linear-gradient(135deg, #498fff, #5ba3ff);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.horario-banner h3 {
+    color: white;
+    font-size: 1.8em;
+    font-weight: 600;
+}
+
+/* CONTATO - Info Box */
+.info-box {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    margin-bottom: 40px;
+}
+
+.info-box h3 {
+    color: #498fff;
+    font-size: 2em;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.contato-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.contato-item {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border-left: 4px solid #498fff;
+    transition: all 0.3s ease;
+}
+
+.contato-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.contato-item strong {
+    color: #498fff;
+    font-weight: 600;
+}
+
+.contato-item span {
+    color: #2c3e50;
+    font-size: 1.1em;
+}
+
+.contato-item a {
+    color: #498fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contato-item a:hover {
+    text-decoration: underline;
+}
+
+/* CONTATO - Pedido Box */
+.pedido-box {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    margin-bottom: 40px;
+}
+
+.pedido-box h3 {
+    color: #498fff;
+    font-size: 2em;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.pedido-box ol {
+    color: #2c3e50;
+    font-size: 1.1em;
+    margin-left: 25px;
+    counter-reset: step;
+    list-style: none;
+}
+
+.pedido-box li {
+    padding: 15px;
+    margin: 12px 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    position: relative;
+    padding-left: 60px;
+    font-weight: 500;
+}
+
+.pedido-box li::before {
+    content: counter(step);
+    counter-increment: step;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #498fff;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* CONTATO - Visual Section */
+.visual-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.visual-card {
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+.visual-card img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.visual-card iframe {
+    width: 100%;
+    height: 300px;
+    border-radius: 15px;
+    border: none;
+}
